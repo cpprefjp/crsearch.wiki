@@ -24,7 +24,7 @@
 |Key|Type|Example|Description|
 |---|---|---|---|
 |namespace|`Array<String>`|[`"reference"`]|グループ化のための名前（左結合）|
-|path_prefix|`String`|`"/reference"`|`CRSearch::base_url` に後続するパスプレフィックス|
+|path_prefixes|`Array<String>`|[`"reference"`]|`CRSearch::base_url` に後続するパスプレフィックス（左結合）|
 |indexes|`Array<Index>`|（省略）|インデックスデータ|
 |_(optional)_ version|`String`|`"2a"`|対応するC++のバージョン（後述）|
 
@@ -64,13 +64,13 @@
 crsearch は `Index::type` と `Index::key` に応じて相対パスを自動生成する。
 
 ```
-${CRSearch::base_url}/${Namespace::path_prefix}/${implementation-defined}.html
+${CRSearch::base_url}/${path-join(Namespace::path_prefixes)}/${implementation-defined}.html
 ```
 
 この挙動が好ましくない場合は、 `Index::path_id` を指定することでオーバーライドできる。
 
 ```
-${CRSearch::base_url}/${Namespace::path_prefix}/${Index::page_id}.html
+${CRSearch::base_url}/${path-join(Namespace::path_prefixes)}/${Index::page_id}.html
 ```
 
 ### `key` における予約済み文字
