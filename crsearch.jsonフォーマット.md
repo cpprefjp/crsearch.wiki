@@ -50,7 +50,7 @@
 |---|---|---|---|
 |type|`String`|（右のいずれか）|`"class"` / `"function"` / `"mem_fun"` / `"macro"` / `"header"` / `"article"`|
 |key|`Array<String>`|[`"unordered_map"`, `"operator[]"`]|`type`に応じた左結合のユニークインデックス。どのように解釈されるかは実装依存である。文字列レベルでユニークであれば良い。|
-|_(optional)_ page_id|`String`|（省略）|相対パスの自動生成で使われるページID（後述）|
+|_(optional)_ page_id|`String`|（省略）|絶対URLの自動生成で使われるページID（後述）|
 |_(optional)_ is_experimental|`Bool`|`false`|対象が `std::experimental` 名前空間に入っているかどうか|
 
 ### ユニーク性
@@ -59,9 +59,9 @@
 - `key` が文字列レベルでユニークであれば、同じ `type` についてユニークとなる。
 
 
-### 相対パスの自動生成
+### 絶対URLの自動生成
 
-crsearch は `Index::type` と `Index::key` に応じて相対パスを自動生成する。
+crsearch は `Index::type` と `Index::key` に応じて絶対URLを自動生成する。
 
 ```
 ${CRSearch::base_url}/${path-join(Namespace::path_prefixes)}/${implementation-defined}.html
