@@ -23,3 +23,13 @@
 |type|`String`|（右のいずれか）|`"class"` / `"function"` / `"mem_fun"` / `"macro"` / `"header"` / `"match_string"`|
 |key|`Array<String>`|[`"unordered_map"`, `"operator[]"`]|`type`に応じた左結合のユニークインデックス。どのように解釈されるかは実装依存である。文字列レベルでユニークであれば良い。|
 |target|`String`|`"/reference/unordered_map/unordered_map/op_at"`|インデックスが示す実体への相対パス|
+
+`type` によって、`key` に使える文字が幾つか予約されている。
+
+|どの `type` ?|予約済文字|
+|---|---|
+|`class`|`:`|
+|`function`|`:`|
+|`mem_fun`|`:`|
+|`macro`|`:`|
+|`header`|`"`, `<`, `>`|
