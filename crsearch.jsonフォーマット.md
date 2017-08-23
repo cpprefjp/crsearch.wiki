@@ -8,7 +8,7 @@
 
 |Key|Type|Example|Description|
 |---|---|---|---|
-|namespace|`String`|`"cpprefjp/article"`|同一 `crsearch` インスタンス内でユニークな名前|
+|namespace|`Array<String>`|[`"cpprefjp"`, `"article"`]|同一 `crsearch` インスタンス内でユニークな名前|
 |version|`String`|`"1.0"`|同一 `Namespace` 間でユニークなバージョン文字列|
 |indexes|`Array<Index>`|（省略）|インデックスデータ|
 
