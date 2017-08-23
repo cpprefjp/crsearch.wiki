@@ -50,7 +50,7 @@
 |---|---|---|---|
 |type|`String`|（右のいずれか）|`"class"` / `"function"` / `"mem_fun"` / `"macro"` / `"header"` / `"article"`|
 |key|`Array<String>`|[`"unordered_map"`, `"operator[]"`]|`type`に応じた左結合のユニークインデックス。どのように解釈されるかは実装依存である。文字列レベルでユニークであれば良い。|
-|_(optional)_ page_id|`String`|（省略）|相対パスの自動生成で使われるページID|
+|_(optional)_ page_id|`String`|（省略）|相対パスの自動生成で使われるページID（後述）|
 |_(optional)_ is_experimental|`Bool`|`false`|対象が `std::experimental` 名前空間に入っているかどうか|
 
 ### ユニーク性
