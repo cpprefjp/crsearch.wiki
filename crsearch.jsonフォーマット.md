@@ -1,6 +1,6 @@
-## `crsearch.json` (v1)
+## crsearch.json (v1)
 
-`crsearch.json` のルートオブジェクトは **CRSearch** 型である。
+**crsearch.json** のルートオブジェクトは **CRSearch** 型である。
 
 ## CRSearch
 
