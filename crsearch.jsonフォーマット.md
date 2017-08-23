@@ -26,7 +26,7 @@
 |namespace|`Array<String>`|[`"reference"`]|グループ化のための名前（左結合）|
 |path_prefix|`String`|`"/reference"`|`CRSearch::base_url` に後続するパスプレフィックス|
 |indexes|`Array<Index>`|（省略）|インデックスデータ|
-|_(optional)_ version|`String`|`"2a"`|対応するC++のバージョン|
+|_(optional)_ version|`String`|`"2a"`|対応するC++のバージョン（後述）|
 
 ### ユニーク性
 
@@ -36,6 +36,11 @@
 ### `namespace` における予約済み文字
 
 - `/`
+
+### `version` と C++XX の対応
+
+- ISO/IEC 規格が発効する前は `"1z"` のような文字列
+- その後は `"17"` のような文字列
 
 ---
 
