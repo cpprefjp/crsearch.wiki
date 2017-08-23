@@ -7,8 +7,13 @@
 |Key|Type|Example|Description|
 |---|---|---|---|
 |base_url|`String`|`"https://cpprefjp.github.io"`|ベースURL（末尾スラッシュ無し）|
-|provider_id|`String`|`"cpprefjp"`|crsearchデータベースのプロバイダID|
+|database_name|`String`|`"cpprefjp"`|crsearchデータベースの名前|
 |namespaces|`Array<Namespace>`|（省略）|コンテンツ|
+
+### ユニーク性
+
+- 保証されない
+- **crsearch.js** を使っている検索プロバイダが `CRSearch::database_name` によってタグ付けすることが期待できる
 
 ## Namespace
 
