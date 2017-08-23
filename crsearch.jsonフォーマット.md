@@ -48,7 +48,7 @@
 
 |Key|Type|Example|Description|
 |---|---|---|---|
-|type|`String`|（右のいずれか）|`"class"` / `"function"` / `"mem_fun"` / `"macro"` / `"header"` / `"enum"` / `"variable"`/ `"type-alias"` / `"article"`|
+|type|`String`|（右のいずれか）|`"header"` / `"class"` / `"function"` / `"mem_fun"` / `"macro"` / `"enum"` / `"variable"`/ `"type-alias"` / `"article"`|
 |key|`Array<String>`|[`"unordered_map"`, `"operator[]"`]|`type`に応じたユニークインデックス（左結合）|
 |_(optional)_ cpp_namespace|`Array<String>`|[`"std"`, `"experimental"`]|対象が存在するC++の名前空間。省略した場合の挙動は実装依存|
 |_(optional)_ page_id|`String`|（省略）|絶対URLの自動生成で使われるページID（後述）|
@@ -84,11 +84,14 @@ ${CRSearch::base_url}/${path-join(Namespace::path_prefixes)}/${Index::page_id}.h
 
 |どの `type` ?| `key` における予約済み文字|
 |---|---|
+|`header`|`"`, `<`, `>`|
 |`class`|`:`|
 |`function`|`:`|
 |`mem_fun`|`:`|
 |`macro`|`:`|
-|`header`|`"`, `<`, `>`|
+|`enum`|`:`|
+|`variable`|`:`|
+|`type-alias`|`:`|
 
 ### 識別子の曖昧性の無保証
 
