@@ -25,8 +25,8 @@
 |---|---|---|---|
 |namespace|`Array<String>`|[`"reference"`]|グループ化のための名前（左結合）|
 |path_prefix|`String`|`"/reference"`|`CRSearch::base_url` に後続するパスプレフィックス|
-|_(optional)_ version|`String`|`"2a"`|対応するC++のバージョン|
 |indexes|`Array<Index>`|（省略）|インデックスデータ|
+|_(optional)_ version|`String`|`"2a"`|対応するC++のバージョン|
 
 ### ユニーク性
 
