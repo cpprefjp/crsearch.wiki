@@ -14,6 +14,9 @@
 
 ## `Index`
 
+全ての `Index` オブジェクトは、同じ `Namespace` 内でユニークでなければならない。  
+`type` が同じ場合に、文字列レベルで結合された `key` が文字列レベルでユニークであれば、 `Index` はユニークとなる。
+
 |Key|Type|Example|Description|
 |---|---|---|---|
 |type|`String`|（右のいずれか）|`"class"` / `"function"` / `"mem_fun"` / `"macro"` / `"header"` / `"match_string"`|
