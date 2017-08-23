@@ -1,10 +1,3 @@
-## 自分のサービスを crsearch に対応させるには
-
-1. サーバのルートに `crsearch.json` という名前でデータベースファイルを置く
-2. `crsearch.js` を使っているホストに自分のサーバを追加してもらうように要請する
-
----
-
 ## `crsearch.json` (v1)
 
 `crsearch.json` のルートオブジェクトは `CRSearch` 型である。
