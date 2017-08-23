@@ -75,7 +75,7 @@ ${CRSearch::base_url}/${path-join(Namespace::path_prefixes)}/${Index::page_id}.h
 
 ### `key` における予約済み文字
 
-|どの `type` ?| `key` における予約済文字|
+|どの `type` ?| `key` における予約済み文字|
 |---|---|
 |`class`|`:`|
 |`function`|`:`|
