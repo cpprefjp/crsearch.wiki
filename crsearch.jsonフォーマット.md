@@ -10,7 +10,7 @@
 |---|---|---|---|
 |namespace|`String`|`"cpprefjp/article"`|同一 `crsearch` インスタンス内でユニークな名前|
 |version|`String`|`"1.0"`|同一 `Namespace` 間でユニークなバージョン文字列|
-|indexes|`Array<Index>`|-|インデックスデータ|
+|indexes|`Array<Index>`|（省略）|インデックスデータ|
 
 ## `Index`
 
