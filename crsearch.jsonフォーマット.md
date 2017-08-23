@@ -1,8 +1,8 @@
 ## `crsearch.json` (v1)
 
-`crsearch.json` のルートオブジェクトは `CRSearch` 型である。
+`crsearch.json` のルートオブジェクトは **CRSearch** 型である。
 
-## `CRSearch`
+## CRSearch
 
 |Key|Type|Example|Description|
 |---|---|---|---|
@@ -10,7 +10,7 @@
 |provider_id|`String`|`"cpprefjp"`|crsearchデータベースのプロバイダID|
 |namespaces|`Array<Namespace>`|（省略）|コンテンツ|
 
-## `Namespace`
+## Namespace
 
 |Key|Type|Example|Description|
 |---|---|---|---|
@@ -21,14 +21,14 @@
 
 ### ユニーク性
 
-- 2つ以上の `Namespace` オブジェクトの `namespace` が同じ場合、 `version` によってタグ付けされることが期待できる。
-- `namespace` と `version` が両方とも同じオブジェクトが、同一 `CRSearch` オブジェクト内に複数存在してはならない。
+- 2つ以上の **Namespace** オブジェクトの `namespace` が同じ場合、 `version` によってタグ付けされることが期待できる。
+- `namespace` と `version` が両方とも同じオブジェクトが、同一 **CRSearch** オブジェクト内に複数存在してはならない。
 
 ### `namespace` における予約済み文字
 
 - `/`
 
-## `Index`
+## Index
 
 |Key|Type|Example|Description|
 |---|---|---|---|
@@ -39,8 +39,8 @@
 
 ### ユニーク性
 
-- 全ての `Index` オブジェクトは、同じ `Namespace` 内でユニークでなければならない。
-- 文字列レベルで結合された `key` が文字列レベルでユニークであれば、同じ `type` について `Index` はユニークとなる。
+- 全ての **Index** オブジェクトは、同じ **Namespace** 内でユニークでなければならない。
+- 文字列レベルで結合された `key` が文字列レベルでユニークであれば、同じ `type` についてユニークとなる。
 
 ### `type` による `key` の予約済み文字
 
