@@ -68,7 +68,7 @@ ${CRSearch::base_url}/${Namespace::path_prefix}/${implementation-defined}.html
 ${CRSearch::base_url}/${Namespace::path_prefix}/${Index::page_id}.html
 ```
 
-### `type` による `key` の予約済み文字
+### `key` における予約済み文字
 
 |どの `type` ?| `key` における予約済文字|
 |---|---|
