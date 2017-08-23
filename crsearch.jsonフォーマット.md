@@ -1,33 +1,52 @@
-リポジトリルートに `crsearch.json` という名前でインデックスファイルを置くと、 `crsearch.js` がそのファイルを読みに行く。
+リポジトリルートに `crsearch.json` という名前でデータベースファイルを置くと、 `crsearch.js` がそのファイルを読みに行く。
 
 ## `crsearch.json` (v1)
 
-`crsearch.json` のルートオブジェクトは `Namespace` 型である。
+`crsearch.json` のルートオブジェクトは `CRSearch` 型である。
+
+## `CRSearch`
+
+|Key|Type|Example|Description|
+|---|---|---|---|
+|base_url|`String`|`"https://cpprefjp.github.io"`|ベースURL（末尾スラッシュ無し）|
+|provider_id|`String`|`"cpprefjp"`|crsearchデータベースのプロバイダID|
+|namespaces|`Array<Namespace>`|（省略）|コンテンツ|
 
 ## `Namespace`
 
 |Key|Type|Example|Description|
 |---|---|---|---|
-|namespace|`Array<String>`|[`"cpprefjp"`, `"article"`]|同一 `crsearch` インスタンス内でユニークな名前|
-|version|`String`|`"1.0"`|同一 `Namespace` 間でユニークなバージョン文字列|
+|namespace|`Array<String>`|[`"reference"`]|グループ化のための名前（左結合）|
+|path_prefix|`String`|`"/reference"`|`CRSearch::base_url` に後続するパスプレフィックス|
+|_(optional)_ version|`String`|`"C++14"`|同一 `Namespace` 間でユニークなバージョン文字列|
 |indexes|`Array<Index>`|（省略）|インデックスデータ|
+
+### ユニーク性
+
+- 2つ以上の `Namespace` オブジェクトの `namespace` が同じ場合、 `version` によってタグ付けされることが期待できる。
+- `namespace` と `version` が両方とも同じオブジェクトが、同一 `CRSearch` オブジェクト内に複数存在してはならない。
+
+### `namespace` における予約済み文字
+
+- `/`
 
 ## `Index`
 
-全ての `Index` オブジェクトは、同じ `Namespace` 内でユニークでなければならない。
-
-以下に示す `type` が同じ場合に、文字列レベルで結合された `key` が文字列レベルでユニークであれば、 `Index` はユニークとなる。
-
 |Key|Type|Example|Description|
 |---|---|---|---|
-|type|`String`|（右のいずれか）|`"class"` / `"function"` / `"mem_fun"` / `"macro"` / `"header"` / `"match_string"`|
+|type|`String`|（右のいずれか）|`"class"` / `"function"` / `"mem_fun"` / `"macro"` / `"header"` / `"article"`|
 |key|`Array<String>`|[`"unordered_map"`, `"operator[]"`]|`type`に応じた左結合のユニークインデックス。どのように解釈されるかは実装依存である。文字列レベルでユニークであれば良い。|
 |target|`String`|`"/reference/unordered_map/unordered_map/op_at"`|インデックスが示す実体への相対パス|
-|(optional) is_experimental|`Bool`|`false`|対象が `std::experimental` 名前空間に入っているかどうか|
+|_(optional)_ is_experimental|`Bool`|`false`|対象が `std::experimental` 名前空間に入っているかどうか|
 
-`type` によって、`key` に使える文字が幾つか予約されている。
+### ユニーク性
 
-|どの `type` ?|予約済文字|
+- 全ての `Index` オブジェクトは、同じ `Namespace` 内でユニークでなければならない。
+- `type` が同じ場合に、文字列レベルで結合された `key` が文字列レベルでユニークであれば、 `Index` はユニークとなる。
+
+### `type` による `key` の予約済み文字
+
+|どの `type` ?| `key` における予約済文字|
 |---|---|
 |`class`|`:`|
 |`function`|`:`|
@@ -35,4 +54,10 @@
 |`macro`|`:`|
 |`header`|`"`, `<`, `>`|
 
-いずれの `type` においても、抽象テンプレートとオペレーターオーバーロードは、これを考慮しない。
+### 識別子の曖昧性の無保証
+
+いずれの `type` においても、以下のバリエーションは考慮しない。
+
+- テンプレート
+- 同一関数名の別シグネチャ
+- オーバーロード
