@@ -16,7 +16,7 @@
 |---|---|---|---|
 |namespace|`Array<String>`|[`"reference"`]|グループ化のための名前（左結合）|
 |path_prefix|`String`|`"/reference"`|`CRSearch::base_url` に後続するパスプレフィックス|
-|_(optional)_ version|`String`|`"C++14"`|同一 `Namespace` 間でユニークなバージョン文字列|
+|_(optional)_ version|`String`|`"14"`|対応するC++のバージョン|
 |indexes|`Array<Index>`|（省略）|インデックスデータ|
 
 ### ユニーク性
