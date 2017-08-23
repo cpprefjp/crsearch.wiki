@@ -2,6 +2,8 @@
 
 **crsearch.json** のルートオブジェクトは **CRSearch** 型である。
 
+---
+
 ## CRSearch
 
 |Key|Type|Example|Description|
@@ -14,6 +16,8 @@
 
 - 保証されない
 - **crsearch.js** を使っている検索プロバイダが `CRSearch::database_name` によってタグ付けすることが期待できる
+
+---
 
 ## Namespace
 
@@ -32,6 +36,8 @@
 ### `namespace` における予約済み文字
 
 - `/`
+
+---
 
 ## Index
 
