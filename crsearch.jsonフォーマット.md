@@ -51,13 +51,19 @@
 |type|`String`|（右のいずれか）|`"class"` / `"function"` / `"mem_fun"` / `"macro"` / `"header"` / `"enum"` / `"variable"`/ `"type-alias"` / `"article"`|
 |key|`Array<String>`|[`"unordered_map"`, `"operator[]"`]|`type`に応じたユニークインデックス（左結合）|
 |_(optional)_ cpp_namespace|`Array<String>`|[`"std"`, `"experimental"`]|対象が存在するC++の名前空間。省略した場合の挙動は実装依存|
-|_(optional)_ related_to|`Array<Index>`|（省略）|自分自身を「検索結果の関連」として表示する対象|
 |_(optional)_ page_id|`String`|（省略）|絶対URLの自動生成で使われるページID（後述）|
+|_(maybe-optional)_ related_to|`Array<Index>`|（省略）|自分自身を「検索結果の関連」として表示する対象（後述）|
 
 ### ユニーク性
 
 - 全ての **Index** オブジェクトは、同じ **Namespace** 内でユニークでなければならない。
 - `key` が文字列レベルでユニークであれば、同じ `type` についてユニークとなる。
+
+### `related_to` の扱い
+
+`related_to` は、以下の場合を除いて _optional_ である。
+
+- `type` == `"type-alias"`
 
 
 ### 絶対URLの自動生成
