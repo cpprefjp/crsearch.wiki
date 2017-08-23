@@ -22,4 +22,4 @@
 |---|---|---|---|
 |type|`String`|（右のいずれか）|`"class"` / `"function"` / `"mem_fun"` / `"macro"` / `"header"` / `"match_string"`|
 |key|`Array<String>`|[`"unordered_map"`, `"operator[]"`]|`type`に応じた左結合のユニークインデックス。どのように解釈されるかは実装依存である。文字列レベルでユニークであれば良い。|
-|target|`String`|`"/article/lib/how_to_use_cv"`|インデックスが示す実体。これは多くの場合、ドキュメントルートからの相対パスだが、解釈は実装依存である。|
+|target|`String`|`"/article/lib/how_to_use_cv"`|インデックスが示す実体への相対パス|
