@@ -68,7 +68,7 @@ crsearch は `Index::type` と `Index::key` に応じて絶対URLを自動生成
 ${CRSearch::base_url}/${path-join(Namespace::path_prefixes)}/${implementation-defined}.html
 ```
 
-この挙動が好ましくない場合は、 `Index::path_id` を指定することでオーバーライドできる。
+この挙動が好ましくない場合は、 `Index::page_id` を指定することでオーバーライドできる。
 
 ```
 ${CRSearch::base_url}/${path-join(Namespace::path_prefixes)}/${Index::page_id}.html
