@@ -1,0 +1,21 @@
+リポジトリルートに `crsearch.json` という名前でインデックスファイルを置くと、 `crsearch.js` がそのファイルを読みに行く。
+
+## `crsearch.json` (v1)
+
+`crsearch.json` のルートオブジェクトは `Namespace` 型である。
+
+## `Namespace`
+
+|Key|Type|Example|Description|
+|---|---|---|---|
+|namespace|`String`|`"cpprefjp/article"`|同一 `crsearch` インスタンス内でユニークな名前|
+|version|`String`|`"1.0"`|同一 `Namespace` 間でユニークなバージョン文字列|
+|indexes|`Array<Index>`|-|インデックスデータ|
+
+## `Index`
+
+|Key|Type|Example|Description|
+|---|---|---|---|
+|type|`String`|右のいずれか|`"class"` / `"function"` / `"mem_fun"` / `"macro"` / `"header"` / `"match_string"`|
+|key|`Array<String>`|[`"unordered_map"`, `"operator[]"`]|`type`に応じた左結合のユニークインデックス|
+
