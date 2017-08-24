@@ -45,10 +45,11 @@
 |---|---|---|---|
 |type|`String`|（右のいずれか）|`"header"` / `"class"` / `"function"` / `"mem_fun"` / `"macro"` / `"enum"` / `"variable"`/ `"type-alias"` / `"article"`|
 |key|`Array<String>`|[`"unordered_map"`, `"operator[]"`]|`type`に応じたユニークインデックス（左結合）|
+|_(optional)_ cpp_namespace|`Array<String>`|[`"std"`, `"chrono"`]|対象が存在するC++の名前空間。省略した場合の挙動は実装依存|
 
 ### ユニーク性
 
-- `key` が文字列レベルでユニークであれば、同じ `type` についてユニークとなる。
+- `key` と `cpp_namespace` が共に文字列レベルでユニークであれば、同じ `type` についてユニークとなる。
 
 ### `key` における予約済み文字
 
@@ -78,7 +79,6 @@
 |Key|Type|Example|Description|
 |---|---|---|---|
 |id|`IndexID`|（省略）|ユニークなID|
-|_(optional)_ cpp_namespace|`Array<String>`|[`"std"`, `"experimental"`]|対象が存在するC++の名前空間。省略した場合の挙動は実装依存|
 |_(optional)_ page_id|`String`|（省略）|絶対URLの自動生成で使われるページID（後述）|
 |_(maybe-optional)_ related_to|`Array<IndexID>`|（省略）|自分自身を「検索結果の関連」として表示する対象（後述）|
 
