@@ -30,8 +30,8 @@
 
 ### ユニーク性
 
-- 2つ以上の **Namespace** オブジェクトの `namespace` が同じ場合、 `version` によってタグ付けされることが期待できる。
-- `namespace` と `version` が両方とも同じオブジェクトが、同一 **CRSearch** オブジェクト内に複数存在してはならない。
+- 2つ以上の **Namespace** オブジェクトの `namespace` が同じ場合、 `cpp_version` によってタグ付けされることが期待できる。
+- `namespace` と `cpp_version` が両方とも同じオブジェクトが、同一 **CRSearch** オブジェクト内に複数存在してはならない。
 
 ### `namespace` における予約済み文字
 
