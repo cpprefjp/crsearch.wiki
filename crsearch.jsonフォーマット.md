@@ -26,7 +26,7 @@
 |namespace|`Array<String>`|[`"lang"`]|グループ化のための名前（左結合）|
 |path_prefixes|`Array<String>`|[`"lang"`, `"cpp14"`]|`CRSearch::base_url` に後続するパスプレフィックス（左結合）|
 |indexes|`Array<Index>`|（省略）|インデックスデータ|
-|_(optional)_ version|`String`|`"14"`|対応するC++のバージョン（後述）|
+|_(optional)_ cpp_version|`Integer`|`20`|対応するC++のバージョン。C++XXのXX部分|
 
 ### ユニーク性
 
@@ -36,11 +36,6 @@
 ### `namespace` における予約済み文字
 
 - `/`
-
-### `version` と C++XX の対応
-
-- ISO/IEC 規格が発効する前は `"1z"` のような文字列
-- その後は `"17"` のような文字列
 
 ---
 
