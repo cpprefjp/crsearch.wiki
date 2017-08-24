@@ -44,41 +44,16 @@
 
 ---
 
-## Index
+## IndexID
 
 |Key|Type|Example|Description|
 |---|---|---|---|
 |type|`String`|（右のいずれか）|`"header"` / `"class"` / `"function"` / `"mem_fun"` / `"macro"` / `"enum"` / `"variable"`/ `"type-alias"` / `"article"`|
 |key|`Array<String>`|[`"unordered_map"`, `"operator[]"`]|`type`に応じたユニークインデックス（左結合）|
-|_(optional)_ cpp_namespace|`Array<String>`|[`"std"`, `"experimental"`]|対象が存在するC++の名前空間。省略した場合の挙動は実装依存|
-|_(optional)_ page_id|`String`|（省略）|絶対URLの自動生成で使われるページID（後述）|
-|_(maybe-optional)_ related_to|`Array<Index>`|（省略）|自分自身を「検索結果の関連」として表示する対象（後述）|
 
 ### ユニーク性
 
-- 全ての **Index** オブジェクトは、同じ **Namespace** 内でユニークでなければならない。
 - `key` が文字列レベルでユニークであれば、同じ `type` についてユニークとなる。
-
-### `related_to` の扱い
-
-`related_to` は、以下の場合を除いて _optional_ である。
-
-- `type` == `"type-alias"`
-
-
-### 絶対URLの自動生成
-
-crsearch は `Index::type` と `Index::key` に応じて絶対URLを自動生成する。
-
-```
-${CRSearch::base_url}/${path-join(Namespace::path_prefixes)}/${implementation-defined}.html
-```
-
-この挙動が好ましくない場合は、 `Index::page_id` を指定することでオーバーライドできる。
-
-```
-${CRSearch::base_url}/${path-join(Namespace::path_prefixes)}/${Index::page_id}.html
-```
 
 ### `key` における予約済み文字
 
@@ -95,8 +70,44 @@ ${CRSearch::base_url}/${path-join(Namespace::path_prefixes)}/${Index::page_id}.h
 
 ### 識別子の曖昧性の無保証
 
-いずれの `type` においても、以下のバリエーションは考慮しない。
+いずれの `type` についても、以下のバリエーションは考慮しない。
 
 - テンプレート
 - 同一関数名の別シグネチャ
 - オーバーロード
+
+---
+
+## Index
+
+|Key|Type|Example|Description|
+|---|---|---|---|
+|id|`IndexID`|（省略）|ユニークなID|
+|_(optional)_ cpp_namespace|`Array<String>`|[`"std"`, `"experimental"`]|対象が存在するC++の名前空間。省略した場合の挙動は実装依存|
+|_(optional)_ page_id|`String`|（省略）|絶対URLの自動生成で使われるページID（後述）|
+|_(maybe-optional)_ related_to|`Array<IndexID>`|（省略）|自分自身を「検索結果の関連」として表示する対象（後述）|
+
+### ユニーク性
+
+- 全ての **Index** オブジェクトは、同じ **Namespace** 内でユニークでなければならない。
+- **Index** オブジェクトのユニーク性は、 `id` のユニーク性に準じる。
+
+### `related_to` の扱い
+
+`related_to` は、以下の場合を除いて _optional_ である。
+
+- `type` == `"type-alias"`
+
+### 絶対URLの自動生成
+
+crsearch は `IndexID::type` と `IndexID::key` に応じて絶対URLを自動生成する。
+
+```
+${CRSearch::base_url}/${path-join(Namespace::path_prefixes)}/${implementation-defined}.html
+```
+
+この挙動が好ましくない場合は、 `Index::page_id` を指定することでオーバーライドできる。
+
+```
+${CRSearch::base_url}/${path-join(Namespace::path_prefixes)}/${Index::page_id}.html
+```
