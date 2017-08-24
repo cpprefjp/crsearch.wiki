@@ -96,7 +96,7 @@
 
 `related_to` は、以下の場合を除いて _optional_ である。
 
-- `type` == `"type-alias"`
+- `id.type` == `"type-alias"`
 
 ### 絶対URLの自動生成
 
