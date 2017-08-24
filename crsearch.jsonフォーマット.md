@@ -23,10 +23,10 @@
 
 |Key|Type|Example|Description|
 |---|---|---|---|
-|namespace|`Array<String>`|[`"reference"`]|グループ化のための名前（左結合）|
-|path_prefixes|`Array<String>`|[`"reference"`]|`CRSearch::base_url` に後続するパスプレフィックス（左結合）|
+|namespace|`Array<String>`|[`"lang"`]|グループ化のための名前（左結合）|
+|path_prefixes|`Array<String>`|[`"lang"`, `"cpp14"`]|`CRSearch::base_url` に後続するパスプレフィックス（左結合）|
 |indexes|`Array<Index>`|（省略）|インデックスデータ|
-|_(optional)_ version|`String`|`"2a"`|対応するC++のバージョン（後述）|
+|_(optional)_ version|`String`|`"14"`|対応するC++のバージョン（後述）|
 
 ### ユニーク性
 
