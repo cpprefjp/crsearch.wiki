@@ -43,13 +43,28 @@
 
 |Key|Type|Example|Description|
 |---|---|---|---|
-|type|`String`|（右のいずれか）|`"header"` / `"class"` / `"function"` / `"mem_fun"` / `"macro"` / `"enum"` / `"variable"`/ `"type-alias"` / `"article"`|
+|type|`String`|（右のいずれか）|（後述）|
 |key|`Array<String>`|[`"unordered_map"`, `"operator[]"`]|`type`に応じたユニークインデックス（左結合）|
 |_(optional)_ cpp_namespace|`Array<String>`|[`"std"`, `"chrono"`]|対象が存在するC++の名前空間。省略した場合の挙動は実装依存|
 
 ### ユニーク性
 
 - `key` と `cpp_namespace` が共に文字列レベルでユニークであれば、同じ `type` についてユニークとなる。
+
+### `type`
+
+|`type`| 何 |
+|---|---|
+|header|標準ライブラリのヘッダ|
+|class|対応するC++の物|
+|function|同上|
+|mem_fun|同上|
+|enum|同上|
+|variable|同上|
+|type-alias|標準規格における既存の型のエイリアス|
+|macro|プリプロセッサマクロ|
+|article|crsearchデータベースの任意の記事|
+|meta|crsearchデータベースでページをまとめるために使われるメタページ|
 
 ### `key` における予約済み文字
 
