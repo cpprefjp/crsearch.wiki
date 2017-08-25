@@ -2,6 +2,8 @@
 
 **crsearch.json** のルートオブジェクトは **CRSearch** 型である。
 
+v1 のフォーマットが決まった経緯は、 [cpprefjp/crsearch#1](https://github.com/cpprefjp/crsearch/issues/1) を参照。
+
 ---
 
 ## CRSearch
