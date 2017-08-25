@@ -25,7 +25,7 @@
 |---|---|---|---|
 |namespace|`Array<String>`|[`"lang"`]|グループ化のための名前（左結合）|
 |indexes|`Array<Index>`|（省略）|インデックスデータ|
-|_(optional)_ path_prefixes|`Array<String>`|[`"lang"`, `"cpp14"`]|`CRSearch::base_url` に後続するパスプレフィックス（左結合）。省略した場合は `namespace` と同一になる|
+|_(optional)_ path_prefixes|`Array<String>`|[`"lang"`, `"cpp14"`]|`CRSearch::base_url` に後続するパスプレフィックス（左結合）。省略した場合は `namespace` と同一になる。バージョニングの際の実際のURLとの対応付けが目的|
 |_(optional)_ cpp_version|`String`|`"14"`|対応するC++のバージョン。C++XXのXX部分|
 
 ### ユニーク性
