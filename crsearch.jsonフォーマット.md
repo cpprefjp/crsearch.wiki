@@ -45,7 +45,7 @@
 |---|---|---|---|
 |type|`String`|（右のいずれか）|（後述）|
 |key|`Array<String>`|[`"unordered_map"`, `"operator[]"`]|`type`に応じたユニークインデックス（左結合）|
-|_(optional)_ cpp_namespace|`Array<String>`|[`"std"`, `"chrono"`]|対象が存在するC++の名前空間。省略した場合の挙動は実装依存|
+|_(optional)_ cpp_namespace|`Array<String>`|[`"std"`, `"chrono"`]|対象が存在するC++の名前空間。名前空間がある物でこれを省略した場合は、 `["std"]` として扱う|
 
 ### ユニーク性
 
