@@ -72,7 +72,7 @@ v1 のフォーマットが決まった経緯は、 [cpprefjp/crsearch#1](https:
 
 |どの `type` ?| `key` における予約済み文字|
 |---|---|
-|`header`|`"`, `<`, `>`|
+|`header`|`"`, `<`, `>`, `/` （サブディレクトリはsplitすること）|
 |`class`|`:`|
 |`function`|`:`|
 |`mem_fun`|`:`|
