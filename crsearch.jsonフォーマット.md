@@ -58,7 +58,8 @@ v1 のフォーマットが決まった経緯は、 [cpprefjp/crsearch#1](https:
 |`type`| 何 |
 |---|---|
 |header|標準ライブラリのヘッダ|
-|class|対応するC++の物|
+|namespace|対応するC++の物|
+|class|同上|
 |function|同上|
 |mem_fun|同上|
 |enum|同上|
@@ -80,6 +81,7 @@ v1 のフォーマットが決まった経緯は、 [cpprefjp/crsearch#1](https:
 |`enum`|`:`|
 |`variable`|`:`|
 |`type-alias`|`:`|
+|`namespace`|`:`|
 
 ### 識別子の曖昧性の無保証
 
