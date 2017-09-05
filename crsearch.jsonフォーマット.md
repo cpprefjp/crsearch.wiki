@@ -100,7 +100,7 @@ v1 のフォーマットが決まった経緯は、 [cpprefjp/crsearch#1](https:
 |Key|Type|Example|Description|
 |---|---|---|---|
 |id|`IndexID`|（省略）|ユニークなID|
-|_(optional)_ page_id|`String`|（省略）|絶対URLの自動生成で使われるページID（後述）|
+|_(optional)_ page_id|`Array<String>`|（省略）|絶対URLの自動生成で使われるページID（後述）|
 |_(maybe-optional)_ related_to|`Array<IndexID>`|（省略）|自分自身を「検索結果の関連」として表示する対象（後述）|
 
 ### ユニーク性
@@ -125,5 +125,5 @@ ${CRSearch::base_url}/${path-join(Namespace::path_prefixes)}/${implementation-de
 この挙動が好ましくない場合は、 `Index::page_id` を指定することでオーバーライドできる。
 
 ```
-${CRSearch::base_url}/${path-join(Namespace::path_prefixes)}/${Index::page_id}.html
+${CRSearch::base_url}/${path-join(Namespace::path_prefixes)}/${path-join(Index::page_id)}.html
 ```
