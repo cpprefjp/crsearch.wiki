@@ -74,6 +74,7 @@ v1 のフォーマットが決まった経緯は、 [cpprefjp/crsearch#1](https:
 |どの `type` ?| `key` における予約済み文字|
 |---|---|
 |`header`|`"`, `<`, `>`, `/` （サブディレクトリはsplitすること）|
+|`namespace`|`:`|
 |`class`|`:`|
 |`function`|`:`|
 |`mem_fun`|`:`|
@@ -81,7 +82,6 @@ v1 のフォーマットが決まった経緯は、 [cpprefjp/crsearch#1](https:
 |`enum`|`:`|
 |`variable`|`:`|
 |`type-alias`|`:`|
-|`namespace`|`:`|
 
 ### 識別子の曖昧性の無保証
 
