@@ -13,6 +13,7 @@ v1 のフォーマットが決まった経緯は、 [cpprefjp/crsearch#1](https:
 |base_url|`String`|`"https://cpprefjp.github.io"`|ベースURL（末尾スラッシュ無し）|
 |database_name|`String`|`"cpprefjp"`|crsearchデータベースの名前|
 |namespaces|`Array<Namespace>`|（省略）|コンテンツ|
+|ids|`Array<IndexID>`|（省略）|データベースで持つ全てのIndexID、配列の頭から0-basedなインデックス（サロゲートキー、オートインクリメント）が振られる想定|
 
 ### ユニーク性
 
@@ -100,9 +101,9 @@ v1 のフォーマットが決まった経緯は、 [cpprefjp/crsearch#1](https:
 
 |Key|Type|Example|Description|
 |---|---|---|---|
-|id|`IndexID`|（省略）|ユニークなID|
+|id|`Number`|（省略）|IndexIDのサロゲートキー|
 |_(optional)_ page_id|`Array<String>`|（省略）|絶対URLの自動生成で使われるページID（後述）|
-|_(maybe-optional)_ related_to|`Array<IndexID>`|（省略）|自分自身を「検索結果の関連」として表示する対象（後述）|
+|_(maybe-optional)_ related_to|`Array<Number>`|（省略）|IndexIDのサロゲートキーの配列。自分自身を「検索結果の関連」として表示する対象（後述）|
 
 ### ユニーク性
 
