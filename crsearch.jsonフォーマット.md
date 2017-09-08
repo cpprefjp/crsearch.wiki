@@ -101,9 +101,9 @@ v1 のフォーマットが決まった経緯は、 [cpprefjp/crsearch#1](https:
 
 |Key|Type|Example|Description|
 |---|---|---|---|
-|id|`Number`|（省略）|IndexIDのサロゲートキー|
+|id|`Integer`|（省略）|IndexIDのサロゲートキー|
 |_(optional)_ page_id|`Array<String>`|（省略）|絶対URLの自動生成で使われるページID（後述）|
-|_(maybe-optional)_ related_to|`Array<Number>`|（省略）|IndexIDのサロゲートキーの配列。自分自身を「検索結果の関連」として表示する対象（後述）|
+|_(maybe-optional)_ related_to|`Array<Integer>`|（省略）|IndexIDのサロゲートキーの配列。自分自身を「検索結果の関連」として表示する対象（後述）|
 
 ### ユニーク性
 
