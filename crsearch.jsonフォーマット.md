@@ -48,7 +48,7 @@ v1 のフォーマットが決まった経緯は、 [cpprefjp/crsearch#1](https:
 |---|---|---|---|
 |type|`String`|（右のいずれか）|（後述）|
 |key|`Array<String>`|[`"unordered_map"`, `"operator[]"`]|`type`に応じたユニークインデックス（左結合）|
-|_(optional)_ cpp_namespace|`Array<String>`|[`"std"`, `"chrono"`]|対象が存在するC++の名前空間。名前空間がある物でこれを省略した場合は、 `["std"]` として扱う。 `type` が `"namespace"` の場合は、 `cpp_namespace` は暗黙のうちにそれと同一として扱う |
+|_(optional)_ cpp_namespace|`Array<String>`|[`"std"`, `"chrono"`]|対象が存在するC++の名前空間。名前空間がある物でこれを省略した場合は、 `["std"]` として扱う。 `type` が `"namespace"` の場合は、 `cpp_namespace` は暗黙のうちに `key` と同一として扱う |
 
 ### ユニーク性
 
