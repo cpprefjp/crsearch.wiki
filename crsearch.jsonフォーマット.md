@@ -13,7 +13,7 @@ v1 のフォーマットが決まった経緯は、 [cpprefjp/crsearch#1](https:
 |base_url|`String`|`"https://cpprefjp.github.io"`|ベースURL（末尾スラッシュ無し）|
 |database_name|`String`|`"cpprefjp"`|crsearchデータベースの名前|
 |namespaces|`Array<Namespace>`|（省略）|コンテンツ|
-|ids|`Array<IndexID>`|（省略）|データベースで持つ全てのIndexID、配列の頭から0-basedなインデックス（サロゲートキー、オートインクリメント）が振られる想定|
+|ids|`Array<IndexID>`|（省略）|データベースで持つ全てのIndexID。この配列の頭から0-basedなindex（サロゲートキー、オートインクリメント）が振られる想定|
 
 ### ユニーク性
 
