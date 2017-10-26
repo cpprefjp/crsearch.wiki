@@ -2,6 +2,8 @@
 
 [README](https://github.com/cpprefjp/crsearch/blob/master/README.md) と [browser.js](https://github.com/cpprefjp/crsearch/blob/master/js/browser.js) を参照。URLは適宜置き換えること。
 
+本家のデータセットは https://cpprefjp.github.io/static/crsearch/crsearch.json にある。
+
 必要なファイルは `dist/` 以下のもののみで、 `browser.*` 類はサンプル＆開発環境向けとして置いてあるので、必ずしも同一のものを置かなくても良い（これらは `dist/` 以下には生成されない）。
 
 `crsearch-vendor.js` はcrsearch自体が依存している外部ライブラリのバンドルなので、これは必須。ただし、`font-awesome.css` などは自鯖に自前のものがあればそちらを使っても動く。
