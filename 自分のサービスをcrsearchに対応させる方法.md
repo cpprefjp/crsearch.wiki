@@ -1,6 +1,8 @@
 ## ウィジェットを設置したい場合
 
-[README](https://github.com/cpprefjp/crsearch/blob/master/README.md) と [browser.js](https://github.com/cpprefjp/crsearch/blob/master/js/browser.js) を参照。URLは適宜置き換えること
+[README](https://github.com/cpprefjp/crsearch/blob/master/README.md) と [browser.js](https://github.com/cpprefjp/crsearch/blob/master/js/browser.js) を参照。URLは適宜置き換えること。
+
+必要なファイルは `dist/` 以下のもののみで、 `browser.*` 類はサンプル＆開発環境向けとして置いてあるので、必ずしも同一のものを置かなくても良い。
 
 ## プロバイダになりたい場合
 
