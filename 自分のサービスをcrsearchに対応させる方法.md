@@ -2,7 +2,7 @@
 
 [README](https://github.com/cpprefjp/crsearch/blob/master/README.md) と [browser.js](https://github.com/cpprefjp/crsearch/blob/master/js/browser.js) を参照。URLは適宜置き換えること。
 
-本家のデータセットは https://cpprefjp.github.io/static/crsearch/crsearch.json にある。
+本家のデータセットは https://cpprefjp.github.io/static/crsearch/crsearch.json にある。直リンクしても問題ない。
 
 必要なファイルは `dist/` 以下のもののみで、 `browser.*` 類はサンプル＆開発環境向けとして置いてあるので、必ずしも同一のものを置かなくても良い（これらは `dist/` 以下には生成されない）。
 
