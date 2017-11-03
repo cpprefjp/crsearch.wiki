@@ -1,8 +1,10 @@
-## crsearch.json (v1)
+## crsearch.json (v2-beta)
 
 **crsearch.json** のルートオブジェクトは **CRSearch** 型である。
 
 v1 のフォーマットが決まった経緯は、 [cpprefjp/crsearch#1](https://github.com/cpprefjp/crsearch/issues/1) を参照。
+
+v2 以降の変更については、このドキュメントの変更履歴を参照。
 
 ---
 
@@ -104,6 +106,7 @@ v1 のフォーマットが決まった経緯は、 [cpprefjp/crsearch#1](https:
 |id|`Integer`|（省略）|IndexIDのサロゲートキー|
 |_(optional)_ page_id|`Array<String>`|（省略）|絶対URLの自動生成で使われるページID（後述）|
 |_(maybe-optional)_ related_to|`Array<Integer>`|（省略）|IndexIDのサロゲートキーの配列。自分自身を「検索結果の関連」として表示する対象（後述）|
+|_(optional)_ nojump|`Boolean`|（省略）|クイックジャンプ先として表示してほしくない場合にtrueを指定する。内部向け資料ページや、スタブなどが対象|
 
 ### ユニーク性
 
