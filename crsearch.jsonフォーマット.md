@@ -107,7 +107,7 @@ v2 以降の変更については、このドキュメントの変更履歴を�
 |_(optional)_ page_id|`Array<String>`|（省略）|絶対URLの自動生成で使われるページID（後述）|
 |_(maybe-optional)_ related_to|`Array<Integer>`|（省略）|IndexIDのサロゲートキーの配列。自分自身を「検索結果の関連」として表示する対象（後述）|
 |_(optional)_ nojump|`Boolean`|（省略）|クイックジャンプ先として表示してほしくない場合にtrueを指定する。内部向け資料ページや、スタブなどが対象|
-|_(optional)_ attributes|`Array<String>`|`["cpp14deprecated", "cpp17removed"]`|ページの属性情報|
+|_(optional)_ attributes|`Array<String>`|`["cpp14deprecated", "cpp17removed"]`|ページの属性情報。後述|
 
 ### ユニーク性
 
@@ -119,6 +119,16 @@ v2 以降の変更については、このドキュメントの変更履歴を�
 `related_to` は、以下の場合を除いて _optional_ である。
 
 - `id.type` == `"type-alias"`
+
+### `attributes`
+
+ページの属性情報。
+
+- __cppXXdeprecated__: C++バージョンXXで非推奨
+- __cppXXremoved__: C++バージョンXXで削除
+- `deprecated_in_latest`: 現行のC++バージョンで非推奨
+- `removed_in_latest`: 現行のC++バージョンで削除
+
 
 ### 絶対URLの自動生成
 
