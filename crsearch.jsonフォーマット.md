@@ -184,11 +184,14 @@ __`page_id`__ は、v2から必須となった。
 
 元々、v1から既に存在していた 「__IndexのURLを解決する処理__」 は、本来は `IndexID::key` などを使って機械的に自動生成することが十分可能なものだった。しかし、現実的には記事自体のプログラム内のidとして利用する場合など様々な応用場面が浮上したことから必須となった。
 
-絶対URLの解決： crsearch は `IndexID::type` と `IndexID::key` に応じて絶対URLを自動生成して解決する。
+絶対URLの解決： crsearch は `Index::page_id` に応じて絶対URLを自動生成して解決する。
 
 ```
 ${CRSearch::base_url}/${path-join(Namespace::path_prefixes)}/${path-join(Index::page_id)}.html
 ```
+
+静的なWebサービスとしては、 __「1つのURLが指す対象は必ず1つしか存在せず」__ 、なおかつ __「内容が重複した記事は存在しない」__ ため、 `Index::page_id` は実質的に __Index__ についてグローバルにユニークなキーとして利用が可能である。
+
 
 ### `related_to` の扱い
 
