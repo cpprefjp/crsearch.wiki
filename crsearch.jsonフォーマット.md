@@ -67,9 +67,9 @@ v2 以降の変更については、このドキュメントの変更履歴を�
 この2つについて __IndexID__ を考えた場合、crsearchの仕様では `IndexID::key` がどちらも完全に同一なものになる。
 
 - `IndexID::cpp_namespace` = `["std"]` （これは省略可能だが、説明のため明示）
-- `IndexID::key` = `["operator=="]`
+- `IndexID::key` = `["operator=="]` （`"std::operator=="` ではない）
 
-ここでは、上記のどちらの関数も、名前としては `std::operator==` ではなく `operator==` が自身を識別する必要十分な表現である。このため、このままでは両者について `IndexID::cpp_namespace` と `IndexID::key` はどちらも完全に同一となり、この2つのデータだけでは区別が不可能となる。
+ここでは、上記のどちらの関数も、名前としては `std::operator==` ではなく `operator==` が自身を識別するために必要十分な表現である。故に、このままでは両者について `IndexID::cpp_namespace` と `IndexID::key` はどちらも完全に同一となり、この2つのデータだけでは区別が不可能となる。
 
 しかし、ユニーク性は `IndexID::type` が同じものでしか成立しないため、この例における両者は `type` で区別が可能である。
 
