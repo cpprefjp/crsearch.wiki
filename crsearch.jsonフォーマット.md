@@ -129,20 +129,13 @@ v2 以降の変更については、このドキュメントの変更履歴を�
 
 __`page_id`__ は、v2から必須となった。
 
-__Index__ からURLを解決する処理は、本来は機械的に自動生成することが十分可能なものだったが、現実的には記事自体のプログラム内のidとして利用する場合など様々な応用場面が浮上したことに由来する。
+元々、v1から既に存在していた __Index__ のURLを解決する処理は、本来は機械的に自動生成することが十分可能なものだった。しかし、現実的には記事自体のプログラム内のidとして利用する場合など様々な応用場面が浮上したことから必須となった。
 
-絶対URLの解決： crsearch は `IndexID::type` と `IndexID::key` に応じて絶対URLを自動生成する。
-
-```
-${CRSearch::base_url}/${path-join(Namespace::path_prefixes)}/${implementation-defined}.html
-```
-
-この挙動が好ましくない場合は、 `Index::page_id` を指定することでオーバーライドできる。
+絶対URLの解決： crsearch は `IndexID::type` と `IndexID::key` に応じて絶対URLを自動生成して解決する。
 
 ```
 ${CRSearch::base_url}/${path-join(Namespace::path_prefixes)}/${path-join(Index::page_id)}.html
 ```
-
 
 ### `related_to` の扱い
 
