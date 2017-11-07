@@ -246,7 +246,8 @@ const url = new URL(
 - `deprecated_in_latest`: 現行のC++バージョンで非推奨
 - `removed_in_latest`: 現行のC++バージョンで削除
 
- __`*_in_latest`__ は、互いに素であるためどちらか片方しかつかない。
+
+> 【！】 __`*_in_latest`__ は互いに素であるため、どちらか片方しかつかない
 
 > 【！】 __`*_in_latest`__ 系の属性は絶対に矛盾してはならない
 
