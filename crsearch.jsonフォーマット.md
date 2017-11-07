@@ -75,7 +75,9 @@ v2 以降の変更については、このドキュメントの変更履歴を�
 
 上記のどちらの関数も、名前としては `std::operator==` ではなく `operator==` が自身を識別するために必要十分な表現であるので、 `IndexID::key` は上記のようになる。
 
-しかし、このままでは両者について `IndexID::cpp_namespace` と `IndexID::key` はどちらも完全に同一となり、この2つのデータだけでは区別が不可能となる。
+一方で、 `std::basic_string` のための `std::operator==` も、 `std::bitset` 同士のための `std::bitset::operator==` も、どちらも名前空間は `std::` である。
+
+そのため、このままでは両者について `IndexID::cpp_namespace` と `IndexID::key` はどちらも完全に同一となり、この2つのデータだけでは区別が不可能となる。
 
 ここで、ユニーク性は `IndexID::type` が同じものでしか発効しないため、この例における両者は `type` で区別が可能である。
 
