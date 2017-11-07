@@ -61,17 +61,23 @@ v2 以降の変更については、このドキュメントの変更履歴を�
 
 例：
 
-- `std::operator==(basic_string, basic_string)` （std名前空間内の関数）
-- `std::bitset::operator==(bitset)` （bitset同士の等値比較用のメンバ関数）
+- `std::operator==(basic_string, basic_string)`  
+  （ `std` 名前空間内の関数）
+- `std::bitset::operator==(bitset)`
+  （ `std::bitset` 同士の等値比較用の、 `std::bitset` のメンバ関数）
 
 この2つについて __IndexID__ を考えた場合、crsearchの仕様では `IndexID::key` がどちらも完全に同一なものになる。
 
-- `IndexID::cpp_namespace` = `["std"]` （これは省略可能だが、説明のため明示）
-- `IndexID::key` = `["operator=="]` （`"std::operator=="` ではない）
+- `IndexID::cpp_namespace` = `["std"]`  
+  （これは省略可能だが、説明のため明示した）
+- `IndexID::key` = `["operator=="]`
+  （`"std::operator=="` ではない点に注意）
 
-ここでは、上記のどちらの関数も、名前としては `std::operator==` ではなく `operator==` が自身を識別するために必要十分な表現である。故に、このままでは両者について `IndexID::cpp_namespace` と `IndexID::key` はどちらも完全に同一となり、この2つのデータだけでは区別が不可能となる。
+上記のどちらの関数も、名前としては `std::operator==` ではなく `operator==` が自身を識別するために必要十分な表現であるので、 `IndexID::key` は上記のようになる。
 
-しかし、ユニーク性は `IndexID::type` が同じものでしか成立しないため、この例における両者は `type` で区別が可能である。
+しかし、このままでは両者について `IndexID::cpp_namespace` と `IndexID::key` はどちらも完全に同一となり、この2つのデータだけでは区別が不可能となる。
+
+ここで、ユニーク性は `IndexID::type` が同じものでしか成立しないため、この例における両者は `type` で区別が可能である。
 
 - `std::operator==(basic_string, basic_string)` --> `IndexID::type` = `function`
 - `std::bitset::operator==(bitset)` --> `IndexID::type` = `mem_fun`
