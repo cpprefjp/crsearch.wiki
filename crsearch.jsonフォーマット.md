@@ -14,8 +14,8 @@ v2 以降の変更については、このドキュメントの変更履歴を�
 |---|---|---|---|
 |base_url|`String`|`"https://cpprefjp.github.io"`|ベースURL（末尾スラッシュ無し）|
 |database_name|`String`|`"cpprefjp"`|crsearchデータベースの名前|
-|namespaces|`Array<Namespace>`|（省略）|コンテンツ|
-|ids|`Array<IndexID>`|（省略）|データベースで持つ全てのIndexID。この配列の頭から0-basedなindex（サロゲートキー、オートインクリメント）が振られる想定|
+|namespaces|`Array<Namespace>`|（必須）|コンテンツ|
+|ids|`Array<IndexID>`|（必須）|データベースで持つ全てのIndexID。この配列の頭から0-basedなindex（サロゲートキー、オートインクリメント）が振られる想定|
 
 ### ユニーク性
 
@@ -29,7 +29,7 @@ v2 以降の変更については、このドキュメントの変更履歴を�
 |Key|Type|Example|Description|
 |---|---|---|---|
 |namespace|`Array<String>`|[`"lang"`]|グループ化のための名前（左結合）|
-|indexes|`Array<Index>`|（省略）|インデックスデータ|
+|indexes|`Array<Index>`|（必須）|インデックスデータ|
 |_(optional)_ path_prefixes|`Array<String>`|[`"lang"`, `"cpp14"`]|`CRSearch::base_url` に後続するパスプレフィックス（左結合）。省略した場合は `namespace` と同一になる。バージョニングの際の実際のURLとの対応付けが目的|
 |_(optional)_ cpp_version|`String`|`"14"`|対応するC++のバージョン。C++XXのXX部分|
 
@@ -48,9 +48,12 @@ v2 以降の変更については、このドキュメントの変更履歴を�
 
 |Key|Type|Example|Description|
 |---|---|---|---|
-|type|`String`|（右のいずれか）|（後述）|
-|key|`Array<String>`|[`"unordered_map"`, `"operator[]"`]|`type`に応じたユニークインデックス（左結合）|
+|type|`String`|（必須）|（後述）|
+|key|`Array<String>`|[`"duration"`, `"operator+"`]|`type`に応じたユニークインデックス（左結合）|
 |_(optional)_ cpp_namespace|`Array<String>`|[`"std"`, `"chrono"`]|対象が存在するC++の名前空間。名前空間がある物でこれを省略した場合は、 `["std"]` として扱う。 `type` が `"namespace"` の場合は、 `cpp_namespace` は暗黙のうちに `key` と同一として扱う |
+
+※参考：仕様追加や仕様変更が行われたC++のバージョンをIndex/IndexIDのスコープで解決する方法は無い。例としてC++11で追加された対象は、
+ `Namespace::cpp_version = "11"` な __Namespace__ オブジェクトの子要素に含めればよい。
 
 ### ユニーク性
 
