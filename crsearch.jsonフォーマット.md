@@ -62,7 +62,7 @@ v2 以降の変更については、このドキュメントの変更履歴を�
 - `std::vector::emplace_back()` ：メンバ関数、C++11以降から
 
 C++11で追加された対象についての __Index__ は、 `Namespace::cpp_version = "11"` な __Namespace__ オブジェクトの子要素に含めればよい。このため、
- `std::vector` のメンバを扱うための `Namespace` オブジェクトは少なくとも同じ __crsearch.json__ 内に2つ以上存在するはずである。
+ `std::vector` のメンバを扱うための __Namespace__ オブジェクトは少なくとも同じ __crsearch.json__ 内に2つ以上存在するはずである。
 
 
 ### ユニーク性
