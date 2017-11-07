@@ -116,7 +116,7 @@ v2 以降の変更については、このドキュメントの変更履歴を�
 |id|`Integer`|（省略）|IndexIDのサロゲートキー|
 |page_id|`Array<String>`|（v2から必須）|絶対URLの自動生成で使われるページID（後述）|
 |related_to|`Array<Integer>`|（意味的に存在する場合は必須。v2から必須）|IndexIDのサロゲートキーの配列。自分自身を「検索結果の関連」として表示する対象（後述）|
-|_(optional)_ nojump|`Boolean`|（省略）|クイックジャンプ先として表示してほしくない場合にtrueを指定する。内部向け資料ページや、スタブなどが対象|
+|_(optional)_ nojump|`Boolean`|（省略）|クイックジャンプ先として表示してほしくない場合にtrueを指定する。執筆者向け資料ページや、スタブなどが対象|
 |_(optional)_ attributes|`Array<String>`|`["cpp14deprecated", "cpp17removed"]`|ページの属性情報。後述|
 
 ### ユニーク性
