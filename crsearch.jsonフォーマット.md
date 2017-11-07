@@ -186,8 +186,10 @@ __`page_id`__ は、v2から必須となった。
 
 絶対URLの解決： crsearch は `Index::page_id` に応じて絶対URLを自動生成して解決する。
 
-```
-${CRSearch::base_url}/${path-join(Namespace::path_prefixes)}/${path-join(Index::page_id)}.html
+```javascript
+// 擬似コード
+
+`${CRSearch::base_url}/${pathJoin(Namespace::path_prefixes)}/${pathJoin(Index::page_id)}.html`
 ```
 
 静的なWebサービスとしては、 __「1つのURLが指す対象は必ず1つしか存在せず」__ 、なおかつ __「内容が重複した記事は存在しない」__ ため、 `Index::page_id` は実質的に __Index__ についてグローバルにユニークなキーとして利用が可能である。
