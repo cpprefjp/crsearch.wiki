@@ -61,7 +61,7 @@ v2 以降の変更については、このドキュメントの変更履歴を�
 - `std::vector::push_back()` ：メンバ関数、C++03以前から
 - `std::vector::emplace_back()` ：メンバ関数、C++11以降から
 
-C++11で追加された対象についての __Index__ は、 `Namespace::cpp_version = "11"` な __Namespace__ オブジェクトの子要素に含めればよい。このため、
+C++11で追加された対象についての __Index__ は、 `Namespace::cpp_version` = `"11"` な __Namespace__ オブジェクトの子要素に含めればよい。このため、
  `std::vector` のメンバを扱うための __Namespace__ オブジェクトは少なくとも同じ __crsearch.json__ 内に2つ以上存在するはずである。
 
 
@@ -69,7 +69,31 @@ C++11で追加された対象についての __Index__ は、 `Namespace::cpp_ve
 
 `key` と `cpp_namespace` が共に文字列レベルでユニークであれば、同じ `type` についてユニークとなる。
 
-**IndexID** は、同一 **CRSearch** インスタンス内でグローバルにユニークだが、表示上の参照先が1つとは限らない。そのような場面としては、幾つかのケースが想定されている（以下の内容が全てを網羅しているわけではないので注意すること）。
+※ただし、オーバーロード（同一シグネチャの複数の存在）を適切に切り分けるために、現実の実装としてはデータが重複しているはずである（そうせざるをえないので、これは仕様自体のバグ）。
+
+例：
+
+- `std::operator==(basic_string, basic_string)` （std名前空間内の関数）
+- `std::bitset::operator==(bitset)` （bitset同士の等値比較用のメンバ関数）
+
+この2つについて __IndexID__ を考えた場合、crsearchの仕様では `IndexID::key` がどちらも完全に同一なものになる。
+
+- `IndexID::cpp_namespace` = `["std"]` （これは省略可能だが、説明のため明示）
+- `IndexID::key` = `["operator=="]`
+
+ここでは、上記のどちらの関数も、名前としては `std::operator==` ではなく `operator==` が自身を識別する必要十分な表現である。このため、このままでは両者について `IndexID::cpp_namespace` と `IndexID::key` はどちらも完全に同一となり、この2つのデータだけでは区別が不可能となる。
+
+しかし、ユニーク性は `IndexID::type` が同じものでしか成立しないため、この例における両者は `type` で区別が可能である。
+
+- `std::operator==(basic_string, basic_string)` --> `IndexID::type` = `function`
+- `std::bitset::operator==(bitset)` --> `IndexID::type` = `mem_fun`
+
+
+### 参考：IDとしてはユニークであっても、そのIDについての記事が1つだけとは限らない
+
+**IndexID** は、同一 **CRSearch** インスタンス内でグローバルにユニークだが、表示上の参照先が1つとは限らない。そのような場面としては、幾つかのケースが想定されている。この点は __crsearch.json__ の仕様のバグではなく、想定範囲内にあたる。
+
+（以下の内容が全てを網羅しているわけではないので注意すること）
 
 1. 完全に同一の対象を扱った解説記事でも、C++のバージョンごとにページが丸ごと分けられている場合  
    例： `std::unexpected` はC++11で非推奨となり、C++17で削除された。これを説明するために、 `std::unexpected` に関するサイトの記事が2つ以上存在する可能性がある。
