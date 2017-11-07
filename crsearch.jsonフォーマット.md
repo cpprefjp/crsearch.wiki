@@ -52,18 +52,6 @@ v2 以降の変更については、このドキュメントの変更履歴を�
 |key|`Array<String>`|[`"duration"`, `"operator+"`]|`type`に応じたユニークインデックス（左結合）|
 |_(optional)_ cpp_namespace|`Array<String>`|[`"std"`, `"chrono"`]|対象が存在するC++の名前空間。名前空間がある物でこれを省略した場合は、 `["std"]` として扱う。 `type` が `"namespace"` の場合は、 `cpp_namespace` は暗黙のうちに `key` と同一として扱う |
 
-### 参考：特定のC++バージョンに関連した __Index__ を扱う方法
-
-対象についての仕様追加や仕様変更が行われたC++の言語規格のバージョンを __Index__ / __IndexID__ のスコープで解決する方法は無い（後述のように、 __crsearch.json__ は元々そのような論理構造を採用していないため、別の正しい解決方法がある）。
-
-例として、 `std::vector` を挙げる。
-
-- `std::vector::push_back()` ：メンバ関数、C++03以前から
-- `std::vector::emplace_back()` ：メンバ関数、C++11以降から
-
-C++11で追加された対象についての __Index__ は、 `Namespace::cpp_version` = `"11"` な __Namespace__ オブジェクトの子要素に含めればよい。このため、
- `std::vector` のメンバを扱うための __Namespace__ オブジェクトは少なくとも同じ __crsearch.json__ 内に2つ以上存在するはずである。
-
 
 ### ユニーク性
 
@@ -160,6 +148,19 @@ C++11で追加された対象についての __Index__ は、 `Namespace::cpp_ve
 
 - 全ての **Index** オブジェクトは、同じ **Namespace** 内でユニークでなければならない。
 - **Index** オブジェクトのユニーク性は、 `id` のユニーク性に準じる。
+
+
+### 参考：特定のC++バージョンに関連した __Index__ を扱う方法
+
+対象についての仕様追加や仕様変更が行われたC++の言語規格のバージョンを __Index__ / __IndexID__ のスコープで解決する方法は無い（後述のように、 __crsearch.json__ は元々そのような論理構造を採用していないため、別の正しい解決方法がある）。
+
+例として、 `std::vector` を挙げる。
+
+- `std::vector::push_back()` ：メンバ関数、C++03以前から
+- `std::vector::emplace_back()` ：メンバ関数、C++11以降から
+
+C++11で追加された対象についての __Index__ は、 `Namespace::cpp_version` = `"11"` な __Namespace__ オブジェクトの子要素に含めればよい。このため、
+ `std::vector` のメンバを扱うための __Namespace__ オブジェクトは少なくとも同じ __crsearch.json__ 内に2つ以上存在するはずである。
 
 
 ### __`page_id`__ 
