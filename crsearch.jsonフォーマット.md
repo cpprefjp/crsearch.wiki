@@ -77,7 +77,7 @@ v2 以降の変更については、このドキュメントの変更履歴を�
 
 しかし、このままでは両者について `IndexID::cpp_namespace` と `IndexID::key` はどちらも完全に同一となり、この2つのデータだけでは区別が不可能となる。
 
-ここで、ユニーク性は `IndexID::type` が同じものでしか成立しないため、この例における両者は `type` で区別が可能である。
+ここで、ユニーク性は `IndexID::type` が同じものでしか発効しないため、この例における両者は `type` で区別が可能である。
 
 - `std::operator==(basic_string, basic_string)` --> `IndexID::type` = `function`
 - `std::bitset::operator==(bitset)` --> `IndexID::type` = `mem_fun`
