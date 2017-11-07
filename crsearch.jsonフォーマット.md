@@ -189,10 +189,20 @@ __`page_id`__ は、v2から必須となった。
 ```javascript
 // 擬似コード
 
-`${CRSearch::base_url}/${pathJoin(Namespace::path_prefixes)}/${pathJoin(Index::page_id)}.html`
+let crs = new CRS.CRSearch
+
+let ns  = new CRS.Namespace
+crs.addNamespace(ns)
+
+let idx = new CRS.Index
+ns.addIndex(idx)
+
+const url = new URL(
+  `${crs.base_url}/${ns.path_prefixes.join('/')}/${idx.page_id.join('/')}.html`
+)
 ```
 
-静的なWebサービスとしては、 __「1つのURLが指す対象は必ず1つしか存在せず」__ 、なおかつ __「内容が重複した記事は存在しない」__ ため、 `Index::page_id` は実質的に __Index__ についてグローバルにユニークなキーとして利用が可能である。
+ここで、静的なWebサービスとしては、 __「1つのURLが指す対象は必ず1つしか存在せず」__ 、なおかつ __「内容が重複した記事は存在しない」__ ため、 `Index::page_id` は実質的に __Index__ についてグローバルにユニークなキーとして利用が可能である。
 
 
 ### `related_to` の扱い
