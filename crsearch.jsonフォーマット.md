@@ -217,16 +217,16 @@ crsearch は `Index::page_id` に応じて絶対URLを自動生成して解決�
 ```javascript
 // 擬似コード
 
-let crs = new CRS.Database
+let db = new CRS.Database
 
 let ns  = new CRS.Namespace
-crs.addNamespace(ns)
+db.addNamespace(ns)
 
 let idx = new CRS.Index
 ns.addIndex(idx)
 
 const url = new URL(
-  `${crs.base_url}/${ns.path_prefixes.join('/')}/${idx.page_id.join('/')}.html`
+  `${db.base_url}/${ns.path_prefixes.join('/')}/${idx.page_id.join('/')}.html`
 )
 ```
 
