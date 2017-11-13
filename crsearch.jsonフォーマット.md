@@ -147,7 +147,6 @@ C++のトークンや、解説記事のタイトルなど、サイトで使わ�
 |`class`|`:`|
 |`function`|`:`|
 |`mem_fun`|`:`|
-|`macro`|`:`|
 |`enum`|`:`|
 |`variable`|`:`|
 |`type-alias`|`:`|
