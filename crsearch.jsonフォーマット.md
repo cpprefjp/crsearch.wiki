@@ -1,14 +1,16 @@
-## crsearch.json (v2)
+## crsearch.json (v3-beta)
 
-**crsearch.json** のルートオブジェクトは **CRSearch** 型である。
+**crsearch.json** のルートオブジェクトは **Database** 型である。
 
 > v1 のフォーマットが決まった経緯は、 [cpprefjp/crsearch#1](https://github.com/cpprefjp/crsearch/issues/1) を参照。
 
 > v2 以降の変更については、このドキュメントの変更履歴を参照。
 
+> v3 はこの行が挿入されたリビジョンから策定開始。v3の目的としては、大きな機能追加は入れない。v2の仕様をベースに、仕様として欠陥があるものや現実の実装都合における問題を仕様レベルで現状に合わせる。
+
 ---
 
-## CRSearch
+## Database
 
 |Key|Type|Example|Description|
 |---|---|---|---|
@@ -20,10 +22,10 @@
 ### ユニーク性
 
 - 保証されない（実装依存）
-- **crsearch.js** を使っている検索プロバイダが `CRSearch::database_name` によってタグ付けすることが期待できる
+- **crsearch.js** を使っている検索プロバイダが `Database::database_name` によってタグ付けすることが期待できる
 
 
-> 【！】現実的には、自分自身を容易に識別できないような不親切な名前をデータ内で使っている __crsearch.json__ をわざわざ参照して使うようなことはしないだろう。そのため、信頼できるソースからの __crsearch.json__ を読み込む際には、 `CRSearch::database_name` をそのままプログラム内で利用しても問題は起こらない。
+> 【！】現実的には、自分自身を容易に識別できないような不親切な名前をデータ内で使っている __crsearch.json__ をわざわざ参照して使うようなことはしないだろう。そのため、信頼できるソースからの __crsearch.json__ を読み込む際には、 `Database::database_name` をそのままプログラム内で利用しても問題は起こらない。
 
 
 ---
@@ -34,14 +36,14 @@
 |---|---|---|---|
 |namespace|`Array<String>`|[`"lang"`]|グループ化のための名前（左結合）|
 |indexes|`Array<Index>`|（必須）|インデックスデータ|
-|_(optional)_ path_prefixes|`Array<String>`|[`"lang"`, `"cpp14"`]|`CRSearch::base_url` に後続するパスプレフィックス（左結合）。省略した場合は `namespace` と同一になる。バージョニングの際の実際のURLとの対応付けが目的|
+|_(optional)_ path_prefixes|`Array<String>`|[`"lang"`, `"cpp14"`]|`Database::base_url` に後続するパスプレフィックス（左結合）。省略した場合は `namespace` と同一になる。バージョニングの際の実際のURLとの対応付けが目的|
 |_(optional)_ cpp_version|`String`|`"14"`|対応するC++のバージョン。C++XXのXX部分|
 
 ### ユニーク性
 
 - 2つ以上の **Namespace** オブジェクトの `namespace` が同じ場合、それらは同一のカテゴリとして視覚的にまとめた上で、
  `cpp_version` によってタグ付けをするべきである。
-- `namespace` と `cpp_version` が両方とも同じオブジェクトが、同一 **CRSearch** オブジェクト内に複数存在してはならない。
+- `namespace` と `cpp_version` が両方とも同じオブジェクトが、同一 **Database** オブジェクト内に複数存在してはならない。
 
 
 ### `namespace` における予約済み文字
@@ -97,7 +99,7 @@
 
 ### 参考：IDとしてはユニークであっても、そのIDについての記事が1つだけとは限らない
 
-**IndexID** は、同一 **CRSearch** インスタンス内でグローバルにユニークだが、表示上の参照先が1つとは限らない。そのような場面としては、幾つかのケースが想定されている。この点は __crsearch.json__ の仕様のバグではなく、想定範囲内にあたる。
+**IndexID** は、同一 **Database** インスタンス内でグローバルにユニークだが、表示上の参照先が1つとは限らない。そのような場面としては、幾つかのケースが想定されている。この点は __crsearch.json__ の仕様のバグではなく、想定範囲内にあたる。
 
 > 【！】以下の内容は全ての可能性を網羅していないので注意すること
 
@@ -207,7 +209,7 @@ crsearch は `Index::page_id` に応じて絶対URLを自動生成して解決�
 ```javascript
 // 擬似コード
 
-let crs = new CRS.CRSearch
+let crs = new CRS.Database
 
 let ns  = new CRS.Namespace
 crs.addNamespace(ns)
