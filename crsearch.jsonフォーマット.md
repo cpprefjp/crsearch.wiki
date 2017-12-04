@@ -99,12 +99,14 @@ C++のトークンや、解説記事のタイトルなど、サイトで使わ�
 
 そのため、このままでは両者について `IndexID::cpp_namespace` と `IndexID::key` はどちらも完全に同一となり、この2つのデータだけでは区別が不可能となる。
 
-ここで、ユニーク性は `IndexID::type` が同じものでしか発効しないため、この例における両者は `type` で区別が可能である。
+ここでは、両者は `type` で区別が可能である。
 
 - `std::operator==(basic_string, basic_string)`  
   --> `IndexID::type` = `function`
 - `std::bitset::operator==(bitset)`  
   --> `IndexID::type` = `mem_fun`
+
+しかしながら、オーバーロード等では `type` も同一になるため、ここにユニーク性を仮定してはならない。まとめたい場合は、視覚的にグルーピングするべきである。
 
 
 ### 参考：IDとしてはユニークであっても、そのIDについての記事が1つだけとは限らない
