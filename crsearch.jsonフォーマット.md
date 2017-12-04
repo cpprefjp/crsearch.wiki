@@ -204,7 +204,7 @@ C++のトークンや、解説記事のタイトルなど、サイトで使わ�
 - `std::vector::emplace_back()` ：メンバ関数、C++11以降から
 
 C++11で追加された対象についての __Index__ は、 `Namespace::cpp_version` = `"11"` な __Namespace__ オブジェクトの子要素に含めればよい。このため、
- `std::vector` のメンバを扱うための __Namespace__ オブジェクトは少なくとも同じ __crsearch.json__ 内に2つ以上存在するはずである。
+ `std::vector` のメンバを扱うための __Namespace__ オブジェクトは同じ crsearch.json 内に __少なくとも2つ以上__ 存在するはずである。
 
 
 ### __`page_id`__ 
