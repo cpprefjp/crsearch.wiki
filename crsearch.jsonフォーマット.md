@@ -86,7 +86,7 @@ C++のトークンや、解説記事のタイトルなど、サイトで使わ�
 - `std::bitset::operator==(bitset)`  
   （ `std::bitset` 同士の等値比較用の、 `std::bitset` のメンバ関数）
 
-この2つについて __IndexID__ を考えた場合、crsearchの仕様では `IndexID::key` がどちらも完全に同一なものになる。
+この2つについて __IndexID__ を考えた場合、crsearchの仕様では `IndexID::key` が完全に同一なものになる。
 
 - `IndexID::cpp_namespace` = `["std"]`  
   （これは省略可能だが、説明のため明示した）
